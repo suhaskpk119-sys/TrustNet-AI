@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06111e">
+  <meta name="description" content="TRUSTNET AI connects preventive financial fraud checks with evidence analysis and shared incident intelligence.">
+  <title>TRUSTNET AI — Financial Fraud Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scene-3d.css') }}">
+</head>
+<body class="landing-body" data-scene="landing">
+  <div class="scene-field landing-scene-field" aria-hidden="true">
+    <div class="scene-plane scene-plane-a"></div>
+    <div class="scene-plane scene-plane-b"></div>
+    <div class="scene-plane scene-plane-c"></div>
+    <div class="scene-grid-overlay"></div>
+    <div class="scene-vignette"></div>
+  </div>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="landing-nav-wrap">
+    <nav class="landing-nav">
+      <a class="landing-brand" href="{{ url_for('main.landing') }}" aria-label="TRUSTNET AI home"><span class="brand-cube">T<span>·</span></span><span><strong>TRUSTNET <i>AI</i></strong><small>FINANCIAL FRAUD INTELLIGENCE</small></span></a>
+      <div class="landing-links"><a href="#platform">Platform</a><a href="#workflow">How it works</a><a href="#intelligence">Intelligence engine</a></div>
+      <div class="landing-actions"><a class="nav-login" href="{{ url_for('main.dashboard') }}">Open workspace</a><a class="landing-cta" href="{{ url_for('main.dashboard') }}">Launch dashboard <span>↗</span></a></div>
+      <button class="landing-menu" id="landing-menu" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="pulse-dot"></span> UNIFIED FINANCIAL SECURITY INTELLIGENCE</div>
+        <h1>Stay one step ahead of <em>financial fraud.</em></h1>
+        <p class="hero-lede">An intelligent security workspace to check suspicious payment indicators, organise digital evidence, and uncover connections across reported incidents.</p>
+        <div class="hero-buttons"><a class="button-primary" href="{{ url_for('main.dashboard') }}">Explore fraud intelligence <span>↗</span></a><a class="button-quiet" href="{{ url_for('before.before_fraud') }}"><span class="play-icon">⌕</span> Run a preventive check</a></div>
+        <div class="hero-trust-row"><span><i class="tiny-check">✓</i> Explainable risk signals</span><span><i class="tiny-check">✓</i> Evidence-led analysis</span><span><i class="tiny-check">✓</i> Shared incident history</span></div>
+        <div class="hero-footnote"><span class="mini-line"></span> BUILT FOR CLARITY. DESIGNED FOR ACTION.</div>
+      </div>
+
+      <div class="hero-visual" id="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="globe-fallback" aria-hidden="true"><div class="fallback-grid"></div><div class="fallback-ring ring-one"></div><div class="fallback-ring ring-two"></div></div>
+        <canvas id="trustnet-globe" aria-label="Animated 3D financial intelligence network globe"></canvas>
+        <div class="orbit-label label-top"><span class="signal-dot cyan-dot"></span><span><small>NETWORK STATUS</small><strong>Connected intelligence</strong></span><b>●</b></div>
+        <div class="orbit-label label-left"><span class="signal-icon">⌁</span><span><small>SHARED SIGNALS</small><strong>Cross-incident links</strong></span></div>
+        <div class="orbit-label label-right"><span class="signal-icon violet-icon">◈</span><span><small>ANALYSIS ENGINE</small><strong>Explainable insights</strong></span></div>
+        <div class="visual-caption"><span class="caption-pulse"></span> LIVE 3D INTELLIGENCE MODEL <span class="caption-divider">/</span> INTERACTIVE ENVIRONMENT</div>
+      </div>
+      <div class="hero-bottom-fade"></div>
+    </section>
+
+    <section class="proof-strip" aria-label="Platform capabilities">
+      <div><small>01</small><strong>PREVENT</strong><span>Check before you pay</span></div><i></i>
+      <div><small>02</small><strong>INVESTIGATE</strong><span>Organise evidence after an incident</span></div><i></i>
+      <div><small>03</small><strong>CONNECT</strong><span>Reveal shared historical indicators</span></div>
+    </section>
+
+    <section class="section platform-section" id="platform">
+      <div class="section-heading"><div class="section-eyebrow">ONE PLATFORM · TWO CONNECTED WORKFLOWS</div><h2>Prevention and investigation,<br><em>working as one.</em></h2><p>Trustnet AI links the steps before a suspected fraud with the structured evidence that may follow.</p></div>
+      <div class="workflow-cards">
+        <a class="workflow-card before-workflow" href="{{ url_for('before.before_fraud') }}"><div class="workflow-card-top"><span class="workflow-icon">⌕</span><span class="workflow-number">MODULE 01 / PREVENT</span></div><h3>Before Fraud</h3><p>Review UPI IDs, decode payment QR codes, inspect phone numbers and URLs, and analyse suspicious messages against the available historical records.</p><div class="workflow-tags"><span>UPI checks</span><span>QR decoding</span><span>URL signals</span><span>Message analysis</span></div><div class="workflow-link">Explore prevention tools <b>↗</b></div><div class="card-orb orb-cyan"></div></a>
+        <a class="workflow-card after-workflow" href="{{ url_for('after.after_fraud') }}"><div class="workflow-card-top"><span class="workflow-icon">▤</span><span class="workflow-number">MODULE 02 / INVESTIGATE</span></div><h3>After Fraud</h3><p>Register an incident, securely upload evidence, extract available details, reconstruct a source-labelled timeline, and prepare a complaint-assistance report.</p><div class="workflow-tags"><span>Incident records</span><span>OCR extraction</span><span>Timeline</span><span>PDF report</span></div><div class="workflow-link">Open incident assistance <b>↗</b></div><div class="card-orb orb-blue"></div></a>
+      </div>
+    </section>
+
+    <section class="engine-section" id="intelligence">
+      <div class="engine-grid-bg"></div>
+      <div class="engine-visual"><div class="engine-core"><span>TN</span><i></i></div><div class="engine-orbit e-orbit-one"></div><div class="engine-orbit e-orbit-two"></div><div class="engine-node en-one"></div><div class="engine-node en-two"></div><div class="engine-node en-three"></div><div class="engine-node en-four"></div></div>
+      <div class="engine-copy"><div class="section-eyebrow">03 / SHARED HISTORICAL INTELLIGENCE</div><h2>Every record adds<br>a piece to <em>the picture.</em></h2><p>A common intelligence layer matches normalised identifiers across incident records. Repeated indicators become explorable connections—not conclusions about identity or guilt.</p><div class="engine-points"><span><b>01</b> Historical identifier matching</span><span><b>02</b> Repeated signal detection</span><span><b>03</b> Interactive relationship graph</span></div><a class="button-primary" href="{{ url_for('graph.graph_page') }}">Explore 3D intelligence graph <span>↗</span></a></div>
+    </section>
+
+    <section class="section steps-section" id="workflow">
+      <div class="section-heading centered"><div class="section-eyebrow">A CLEARER RESPONSE PATH</div><h2>From first signal to<br><em>connected evidence.</em></h2></div>
+      <div class="steps-grid"><article><div class="step-index">01</div><div class="step-line"></div><h3>Check</h3><p>Review a payment identifier or suspicious message before taking action.</p></article><article><div class="step-index">02</div><div class="step-line"></div><h3>Document</h3><p>Register a reported incident and organise available digital evidence.</p></article><article><div class="step-index">03</div><div class="step-line"></div><h3>Connect</h3><p>Compare shared indicators and prepare a report for user review.</p></article></div>
+    </section>
+
+    <section class="final-cta"><div><div class="section-eyebrow">TRUSTNET AI WORKSPACE</div><h2>Make the next step<br><em>an informed one.</em></h2></div><a class="button-primary" href="{{ url_for('main.dashboard') }}">Enter the dashboard <span>↗</span></a><div class="cta-glow"></div></section>
+  </main>
+
+  <footer class="landing-footer"><a class="landing-brand" href="{{ url_for('main.landing') }}"><span class="brand-cube">T<span>·</span></span><span><strong>TRUSTNET <i>AI</i></strong><small>FINANCIAL FRAUD INTELLIGENCE</small></span></a><span>Prevent before fraud. Investigate after fraud. Reveal the pattern.</span><span class="footer-disclaimer">Independent prototype · Not connected to banks or government systems.</span></footer>
+  <script type="module" src="{{ url_for('static', filename='js/hero3d.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/scene-motion.js') }}" defer></script>
+  <script>
+    const menu=document.getElementById('landing-menu');
+    menu?.addEventListener('click',()=>document.querySelector('.landing-nav')?.classList.toggle('menu-open'));
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduce){document.querySelectorAll('.workflow-card').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--rx',`${((e.clientY-r.top)/r.height-.5)*-5}deg`);card.style.setProperty('--ry',`${((e.clientX-r.left)/r.width-.5)*6}deg`)});card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')})})}
+  </script>
+</body>
+</html>

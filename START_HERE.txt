@@ -1,0 +1,49 @@
+TRUSTNET AI  |  Local demonstration
+
+1. Extract the entire ZIP. Install Python 3.13 or 3.12 for Windows with the Python launcher.
+2. Double-click start_windows.bat inside TRUSTNET_AI_3D. The first run uses
+   setup_windows.ps1 to install packages over the internet, generate a local
+   secret and add 100 fictional cases. Leave the terminal open.
+3. Visit http://127.0.0.1:5000/register and create a local demo account.
+4. Open Before Fraud. Check demo.collect@fictional against the sample data.
+5. Open After Fraud and register a fictional incident. Open its record,
+   upload sample_evidence.txt, then click Refresh record. Review the matches,
+   check file integrity, download the JSON manifest and generate the PDF.
+6. Stop with Ctrl+C. Double-click start_windows.bat to restart.
+
+All registered accounts share records and can delete them. Use fictional data
+only. Keep the server on localhost. Keep the folder in place after uploading
+files because the database stores absolute paths. File checks compare against
+the local database. They cannot establish authenticity or legal provenance.
+
+The default checks use rules and local records. The optional PaySim model
+requires separate data and training (TRAIN_PAYSIM_GUIDE.md). Tesseract is
+needed for image OCR. Some 3D assets require internet access.
+
+Run the tests from PowerShell in this folder after setup
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+VOICE ASSISTANT
+Open After Fraud and choose What to do now, then Listen. Test a draft by
+selecting Suspicious Link and typing "A message asked me to act now."
+Choose Explain my case. Open a saved record for evidence-based guidance.
+Try asking "What evidence should I keep?" Use mic is optional and appears
+only in supported browsers. Speech services may process audio online.
+Never dictate sensitive details. Use typed questions if audio is unavailable.
+
+100-CASE EDITION
+After Fraud > Practice with a fictional case > Synthetic 005 > Open demo.
+Choose a voice speed and press Play walkthrough. Select Similar example
+or ask "Has this happened before?" The assistant compares wording with
+24 fictional examples. These examples provide no proof about real people.
+The walkthrough reads fictional case facts only for recognised demo rows.
+
+Existing installation with a ready virtual environment and updated files
+Run the following in PowerShell from the folder containing app.py
+.\.venv\Scripts\python.exe seed_demo_data.py
+.\.venv\Scripts\python.exe app.py
+Running the seed command restores missing demo rows. Existing user cases
+remain untouched. A fresh extraction uses a separate local database.
+
+Incident History
+A blank default local database loads demo cases on first launch. To restore missing examples, open Incident History and select Load missing demo cases. This adds missing examples to the current shared database. No existing cases are deleted.

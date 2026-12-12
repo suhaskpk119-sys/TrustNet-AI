@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/static/css/guide.css">{% endblock %}
+{% block title %}After Fraud{% endblock %}{% block breadcrumb %}After Fraud{% endblock %}
+{% block content %}
+<section class="page-heading compact-heading"><div><div class="eyebrow">02 / EVIDENCE &amp; COMPLAINT ASSISTANCE</div><h1>Build your incident record<span class="title-period">.</span></h1><p>Capture what happened, attach available evidence and create a structured assistance report.</p></div><div class="heading-chip"><span class="chip-pulse"></span> USER-CONTROLLED RECORD</div></section>
+<div class="notice-banner small-notice"><span class="notice-icon">⌑</span><div><strong>Protect sensitive credentials</strong><span>Never upload or enter passwords, OTPs, UPI PINs, CVVs or banking login credentials. Keep your original evidence safely.</span></div></div>
+{% include '_voice.html' %}
+<section class="panel" style="padding:20px;margin-bottom:18px" aria-labelledby="evidence-assist-title">
+  <div class="panel-heading"><div><div class="eyebrow">AI-ASSISTED EVIDENCE INTAKE</div><h2 id="evidence-assist-title">Start with screenshots, photos or video</h2><p>Upload evidence first. TRUSTNET extracts readable text and suggests values for the form below.</p></div><span class="step-counter">OPTIONAL · REVIEW REQUIRED</span></div>
+  <form id="evidence-preview-form" enctype="multipart/form-data"><label class="upload-zone" for="preview-files"><span class="upload-symbol">＋</span><strong>Select screenshots, photos, PDFs or videos</strong><small>PNG, JPG, PDF, TXT, CSV, MP4, MOV, AVI or WEBM · up to 8 files</small><input id="preview-files" name="files" type="file" multiple accept="image/png,image/jpeg,application/pdf,text/plain,text/csv,video/mp4,video/quicktime,video/x-msvideo,video/webm"></label><div id="preview-selected" class="selected-files"></div><button class="btn btn-primary" type="submit">Extract details &amp; prefill form →</button></form>
+  <div id="evidence-preview-result" class="result-slot" aria-live="polite"></div>
+  <p class="micro-note">Images use OCR. Videos are sampled for visible text in up to 12 frames; audio is not transcribed. Preview files are temporary and are not attached to the case until uploaded again after saving. OCR can be incomplete or wrong.</p>
+</section>
+<div class="after-layout">
+  <section class="panel incident-form-panel"><div class="panel-heading"><div><div class="eyebrow">NEW CASE RECORD</div><h2>Incident registration</h2></div><span class="step-counter">STEP 01 / 02</span></div>
+    <form id="incident-form" action="/api/incidents" method="post">
+      <div class="form-section-title"><span>01</span> Incident details</div>
+      <div class="form-grid"><div class="field full"><label for="title">Incident title <em>*</em></label><input id="title" name="title" maxlength="180" placeholder="e.g. Unexpected UPI collect request" required></div>
+      <div class="field"><label for="category">Incident category</label><select id="category" name="category"><option value="">Select if known</option><option>UPI / Payment Request</option><option>Impersonation</option><option>Suspicious Link</option><option>Card / Banking</option><option>Investment / Trading</option><option>Payment Redirection</option><option>Other</option></select></div>
+      <div class="field"><label for="payment_method">Payment method</label><select id="payment_method" name="payment_method"><option value="">Not supplied</option><option>UPI</option><option>Bank transfer / NEFT / IMPS</option><option>Card</option><option>Wallet</option><option>Other</option></select></div>
+      <div class="field full"><label for="description">What happened? <em>*</em></label><textarea id="description" name="description" rows="4" maxlength="12000" placeholder="Describe the sequence of events in your own words. Do not include passwords, PINs or OTPs." required></textarea></div>
+      <div class="field"><label for="incident_date">Incident date / approximate time</label><input id="incident_date" name="incident_date" type="datetime-local"></div>
+      <div class="field"><label for="transaction_date">Transaction date / time</label><input id="transaction_date" name="transaction_date" type="datetime-local"></div></div>
+      <div class="form-section-title separated"><span>02</span> Transaction and identifiers <small>Optional — only add information you have</small></div>
+      <div class="form-grid"><div class="field"><label for="amount">Transaction amount (₹)</label><input id="amount" name="amount" type="number" min="0" step="0.01" placeholder="e.g. 2500.00"></div>
+      <div class="field"><label for="bank_provider">Bank / payment provider</label><input id="bank_provider" name="bank_provider" placeholder="Provider name, if supplied"></div>
+      <div class="field"><label for="transaction_reference">Transaction reference</label><input id="transaction_reference" name="transaction_reference" maxlength="120" placeholder="UTR / RRN / reference"></div>
+      <div class="field"><label for="suspected_upi">Suspected UPI ID</label><input id="suspected_upi" name="suspected_upi" placeholder="name@handle"></div>
+      <div class="field"><label for="suspected_phone">Suspected phone number</label><input id="suspected_phone" name="suspected_phone" placeholder="Indian mobile number"></div>
+      <div class="field"><label for="suspected_url">Suspected URL</label><input id="suspected_url" name="suspected_url" placeholder="https://example.com"></div></div>
+      <a class="text-link" href="#guide">Review this draft with the voice assistant ↑</a><div class="form-actions"><span class="required-note"><em>*</em> Required fields</span><button class="btn btn-primary" type="submit">Create incident record <span>→</span></button></div>
+    </form>
+    <div id="incident-create-result" class="result-slot"></div>
+  </section>
+  <aside class="panel workflow-panel"><div class="eyebrow">WHAT HAPPENS NEXT</div><h2>Evidence to insight.</h2><div class="workflow-step"><span>01</span><div><strong>Register incident</strong><small>Save the details you know. Evidence is optional.</small></div></div><div class="workflow-step"><span>02</span><div><strong>Upload evidence</strong><small>Attach screenshots, PDFs, text or CSV files.</small></div></div><div class="workflow-step"><span>03</span><div><strong>Extract &amp; match</strong><small>Find readable identifiers and available historical overlaps.</small></div></div><div class="workflow-step"><span>04</span><div><strong>Prepare PDF</strong><small>Generate a complaint-assistance summary for your review.</small></div></div><div class="workflow-warning"><b>!</b><span>Extracted content is unverified. Review every detail before sharing the report.</span></div></aside>
+</div>
+<section class="panel recent-cases"><div class="panel-heading"><div><div class="eyebrow">LOCAL DATABASE</div><h2>Recent incident records</h2></div><a class="text-link" href="{{ url_for('main.history') }}">Full history ↗</a></div>
+{% if recent %}<div class="table-wrap"><table class="data-table"><thead><tr><th>Incident</th><th>Category</th><th>Created</th><th>Status</th><th></th></tr></thead><tbody>{% for incident in recent %}<tr><td><strong>#{{ incident.id }} · {{ incident.title }}</strong></td><td>{{ incident.category }}</td><td>{{ incident.created_at.strftime('%d %b %Y') }}</td><td><span class="table-status">{{ incident.status }}</span></td><td><a class="text-link" href="{{ url_for('after.incident_details', incident_id=incident.id) }}">Open ↗</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-inline">No incident records yet. Your new records will appear here.</div>{% endif %}</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/guide.js"></script><script src="{{ url_for('static', filename='js/after_fraud.js') }}"></script>{% endblock %}

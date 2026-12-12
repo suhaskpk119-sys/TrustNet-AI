@@ -1,0 +1,249 @@
+/* TRUSTNET AI — shared animated artwork scenes, extracted from the user's reference collage. */
+:root {
+  --tn-cyan: #4be7f4;
+  --tn-blue: #338cff;
+  --tn-violet: #9a8bff;
+}
+
+body[data-scene="landing"] {
+  --scene-a: url("../images/scenes/01-trustnet-shield.jpg");
+  --scene-b: url("../images/scenes/02-ai-brain.jpg");
+  --scene-c: url("../images/scenes/03-before-after.jpg");
+}
+body[data-scene="dashboard"] {
+  --scene-a: url("../images/scenes/02-ai-brain.jpg");
+  --scene-b: url("../images/scenes/04-workflow.jpg");
+  --scene-c: url("../images/scenes/07-historical-database.jpg");
+}
+body[data-scene="before"] {
+  --scene-a: url("../images/scenes/06-qr-scan.jpg");
+  --scene-b: url("../images/scenes/05-suspicious-phone.jpg");
+  --scene-c: url("../images/scenes/03-before-after.jpg");
+}
+body[data-scene="after"] {
+  --scene-a: url("../images/scenes/10-evidence-upload.jpg");
+  --scene-b: url("../images/scenes/09-incident-timeline.jpg");
+  --scene-c: url("../images/scenes/11-security-shield.jpg");
+}
+body[data-scene="incident"] {
+  --scene-a: url("../images/scenes/10-evidence-upload.jpg");
+  --scene-b: url("../images/scenes/09-incident-timeline.jpg");
+  --scene-c: url("../images/scenes/08-relationship-graph.jpg");
+}
+body[data-scene="graph"] {
+  --scene-a: url("../images/scenes/08-relationship-graph.jpg");
+  --scene-b: url("../images/scenes/07-historical-database.jpg");
+  --scene-c: url("../images/scenes/02-ai-brain.jpg");
+}
+body[data-scene="history"] {
+  --scene-a: url("../images/scenes/07-historical-database.jpg");
+  --scene-b: url("../images/scenes/09-incident-timeline.jpg");
+  --scene-c: url("../images/scenes/08-relationship-graph.jpg");
+}
+body[data-scene="about"] {
+  --scene-a: url("../images/scenes/11-security-shield.jpg");
+  --scene-b: url("../images/scenes/01-trustnet-shield.jpg");
+  --scene-c: url("../images/scenes/12-support-network.jpg");
+}
+body[data-scene="login"] {
+  --scene-a: url("../images/scenes/01-trustnet-shield.jpg");
+  --scene-b: url("../images/scenes/11-security-shield.jpg");
+  --scene-c: url("../images/scenes/02-ai-brain.jpg");
+}
+body[data-scene="register"] {
+  --scene-a: url("../images/scenes/02-ai-brain.jpg");
+  --scene-b: url("../images/scenes/04-workflow.jpg");
+  --scene-c: url("../images/scenes/12-support-network.jpg");
+}
+body[data-scene="generic"] {
+  --scene-a: url("../images/scenes/01-trustnet-shield.jpg");
+  --scene-b: url("../images/scenes/11-security-shield.jpg");
+  --scene-c: url("../images/scenes/12-support-network.jpg");
+}
+
+.scene-field {
+  --parallax-x: 0px;
+  --parallax-y: 0px;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.workspace-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse at 79% 20%, rgba(13, 112, 159, .17), transparent 43%),
+    radial-gradient(ellipse at 17% 84%, rgba(26, 63, 139, .10), transparent 40%);
+}
+.landing-scene-field,
+.auth-scene-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 1;
+}
+.scene-plane {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(87, 205, 235, .19);
+  border-radius: 28px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, .28),
+    0 0 50px rgba(20, 159, 218, .10),
+    inset 0 0 35px rgba(69, 202, 245, .08);
+  transform-style: preserve-3d;
+  will-change: transform, translate;
+  mix-blend-mode: screen;
+  filter: saturate(1.08) contrast(1.05);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 23%, rgba(0,0,0,.91) 53%, transparent 83%);
+  mask-image: radial-gradient(ellipse at center, #000 23%, rgba(0,0,0,.91) 53%, transparent 83%);
+}
+.scene-plane-a {
+  width: min(71vw, 1080px);
+  height: min(68vh, 700px);
+  right: -13vw;
+  top: 3%;
+  opacity: .24;
+  background-image: linear-gradient(115deg, rgba(3, 12, 27, .10), rgba(4, 14, 29, .30)), var(--scene-a);
+  animation: tnSceneFloatA 28s ease-in-out infinite alternate;
+}
+.scene-plane-b {
+  width: min(55vw, 790px);
+  height: min(46vh, 470px);
+  left: -17vw;
+  bottom: 1%;
+  opacity: .17;
+  background-image: linear-gradient(120deg, rgba(3, 13, 28, .18), rgba(5, 17, 34, .40)), var(--scene-b);
+  animation: tnSceneFloatB 34s ease-in-out -8s infinite alternate;
+}
+.scene-plane-c {
+  width: min(38vw, 520px);
+  height: min(31vh, 340px);
+  right: 11%;
+  bottom: -8%;
+  opacity: .12;
+  background-image: linear-gradient(120deg, rgba(3, 13, 28, .18), rgba(5, 17, 34, .38)), var(--scene-c);
+  animation: tnSceneFloatC 39s ease-in-out -12s infinite alternate;
+}
+.scene-grid-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: .13;
+  background-image:
+    linear-gradient(rgba(93, 179, 220, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(93, 179, 220, .10) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(135deg, black 0%, transparent 85%);
+  transform: translate3d(var(--parallax-x), var(--parallax-y), 0);
+}
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 17, 31, .20), rgba(5, 17, 31, .03) 48%, rgba(5, 17, 31, .20)),
+    linear-gradient(180deg, rgba(5, 17, 31, .18), transparent 28%, rgba(5, 17, 31, .28));
+}
+
+@keyframes tnSceneFloatA {
+  0% { transform: translate3d(0, 0, 0) rotateZ(-1.3deg) scale(1.02); }
+  50% { transform: translate3d(-21px, 15px, 0) rotateZ(.7deg) scale(1.06); }
+  100% { transform: translate3d(8px, -17px, 0) rotateZ(1.4deg) scale(1.03); }
+}
+@keyframes tnSceneFloatB {
+  0% { transform: translate3d(0, 0, 0) rotateZ(1deg) scale(1.03); }
+  50% { transform: translate3d(24px, -17px, 0) rotateZ(-1.1deg) scale(1.07); }
+  100% { transform: translate3d(-12px, 13px, 0) rotateZ(.6deg) scale(1.02); }
+}
+@keyframes tnSceneFloatC {
+  0% { transform: translate3d(0, 0, 0) rotateZ(1.5deg) scale(1.02); }
+  50% { transform: translate3d(-15px, -14px, 0) rotateZ(-.8deg) scale(1.06); }
+  100% { transform: translate3d(12px, 10px, 0) rotateZ(1deg) scale(1.02); }
+}
+
+/* Workspace content floats above the artwork. Panels stay readable but reveal the image beneath. */
+.workspace-body .main-area { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, rgba(5, 17, 31, .34), rgba(5, 17, 31, .12)); }
+.workspace-body .topbar,
+.workspace-body .page-content,
+.workspace-body .page-footer { position: relative; z-index: 2; }
+.workspace-body .topbar { background: rgba(6, 19, 33, .69); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.workspace-body .page-footer { background: linear-gradient(90deg, transparent, rgba(4, 15, 28, .35), transparent); }
+.workspace-body .panel,
+.workspace-body .stat-card {
+  background: linear-gradient(145deg, rgba(12, 34, 55, .88), rgba(7, 22, 38, .86));
+  border-color: rgba(111, 199, 231, .19);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  transform-style: preserve-3d;
+  transition: border-color .28s ease, box-shadow .28s ease, transform .22s ease;
+}
+.workspace-body .panel:hover,
+.workspace-body .stat-card:hover {
+  border-color: rgba(76, 219, 241, .31);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .26), 0 0 36px rgba(20, 172, 217, .07);
+}
+.workspace-body .dashboard-hero {
+  background: linear-gradient(110deg, rgba(8, 32, 51, .88), rgba(7, 23, 43, .69));
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.workspace-body .notice-banner,
+.workspace-body .graph-controls,
+.workspace-body .graph-summary { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.workspace-body .module-card,
+.workspace-body .module-card.after-card {
+  background: linear-gradient(135deg, rgba(13, 47, 67, .83), rgba(6, 24, 42, .79));
+  backdrop-filter: blur(9px);
+}
+.workspace-body .module-card.after-card { background: linear-gradient(135deg, rgba(25, 43, 72, .84), rgba(8, 25, 45, .82)); }
+
+/* The public landing page and auth pages use the same image-stage treatment. */
+.landing-body > header,
+.landing-body > main,
+.landing-body > footer,
+.landing-body > .ambient { position: relative; z-index: 1; }
+.landing-body .landing-nav-wrap { background: rgba(4, 14, 25, .54); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.landing-body .proof-strip,
+.landing-body .workflow-card,
+.landing-body .final-cta { backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px); }
+.landing-body .proof-strip { background: linear-gradient(110deg, rgba(9, 28, 45, .72), rgba(11, 33, 51, .48)); }
+.landing-body .workflow-card { background: linear-gradient(145deg, rgba(11, 39, 58, .82), rgba(7, 25, 42, .80)); }
+.landing-body .after-workflow { background: linear-gradient(145deg, rgba(17, 34, 65, .84), rgba(9, 24, 45, .81)); }
+.landing-body .final-cta { background: linear-gradient(105deg, rgba(15, 70, 88, .54), rgba(13, 31, 57, .68)); }
+
+.auth-body { position: relative; isolation: isolate; overflow-x: hidden; background: #06111e; }
+.auth-shell { position: relative; z-index: 1; }
+.auth-body .auth-visual { background: linear-gradient(145deg, rgba(7, 34, 55, .74), rgba(4, 17, 32, .69) 72%); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.auth-body .auth-form-side { background: linear-gradient(145deg, rgba(6, 19, 33, .82), rgba(5, 16, 29, .88)); backdrop-filter: blur(17px); -webkit-backdrop-filter: blur(17px); }
+.auth-body .auth-form-wrap { padding: 24px; border: 1px solid rgba(93, 203, 229, .13); border-radius: 18px; background: linear-gradient(145deg, rgba(9, 28, 45, .50), rgba(6, 19, 34, .38)); box-shadow: 0 25px 75px rgba(0,0,0,.22); backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px); }
+
+/* Subtle interactive depth on content cards; the background artwork has its own slower drift. */
+.tn-depth-target { transform-style: preserve-3d; will-change: transform; }
+.tn-depth-target.tn-depth-active { transition: transform .10s ease-out, border-color .25s ease, box-shadow .25s ease; }
+.workspace-body .panel > .panel-heading,
+.workspace-body .panel > h2,
+.workspace-body .panel > .eyebrow { transform: translateZ(7px); }
+
+@media (max-width: 900px) {
+  .scene-plane-a { width: 94vw; height: 49vh; right: -29vw; top: 8%; opacity: .19; }
+  .scene-plane-b { width: 77vw; height: 35vh; left: -33vw; bottom: 4%; opacity: .14; }
+  .scene-plane-c { width: 54vw; height: 25vh; right: -10%; bottom: 2%; opacity: .10; }
+}
+@media (max-width: 600px) {
+  .scene-plane-a { width: 120vw; height: 42vh; right: -47vw; top: 7%; opacity: .15; }
+  .scene-plane-b { width: 95vw; height: 30vh; left: -48vw; bottom: 3%; opacity: .11; }
+  .scene-plane-c { display: none; }
+  .auth-body .auth-form-wrap { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-plane { animation: none !important; translate: none !important; }
+  .tn-depth-target { transform: none !important; transition: none !important; }
+}
+.scene-plane { translate: var(--parallax-x, 0px) var(--parallax-y, 0px); }
+.tn-depth-target.tn-depth-active {
+  transform: perspective(1350px) rotateX(var(--tn-rx, 0deg)) rotateY(var(--tn-ry, 0deg)) translateZ(0);
+}

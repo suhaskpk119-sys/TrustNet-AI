@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}{% block breadcrumb %}Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-hero">
+  <div class="dashboard-hero-copy"><div class="eyebrow">FINANCIAL FRAUD INTELLIGENCE PLATFORM</div><h1>Your security overview<span class="title-period">.</span></h1><p>Connect preventive checks with post-incident evidence analysis through one shared intelligence layer.</p><div class="dashboard-hero-actions"><a class="btn btn-primary" href="{{ url_for('before.before_fraud') }}">Run a preventive check <span>↗</span></a><a class="btn btn-secondary" href="{{ url_for('after.after_fraud') }}">＋ Register incident</a></div><div class="dashboard-hero-meta"><span><i></i> LOCAL INTELLIGENCE ENGINE</span><span>DATABASE-SOURCED METRICS</span></div></div>
+  <div class="dashboard-mini-network" aria-hidden="true"><div class="mini-network-globe"><i></i><b></b><em></em><span></span></div><div class="mini-network-tag tag-a"><small>PREVENTION</small><strong>Signal review</strong></div><div class="mini-network-tag tag-b"><small>INVESTIGATION</small><strong>Evidence links</strong></div></div>
+</section>
+<div class="notice-banner"><span class="notice-icon">◇</span><div><strong>Demo data only</strong><span>Statistics below are calculated from this local SQLite database. Sample records are synthetic and do not represent real reports.</span></div><a href="{{ url_for('main.about') }}">Platform scope ↗</a></div>
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total incidents</span><span class="stat-icon cyan">▣</span></div><div class="stat-value">{{ total_incidents }}</div><div class="stat-foot">Registered incident records</div></article>
+  <article class="stat-card"><div class="stat-top"><span>Unique identifiers</span><span class="stat-icon blue">⌁</span></div><div class="stat-value">{{ total_identifiers }}</div><div class="stat-foot">Deduplicated across reports</div></article>
+  <article class="stat-card"><div class="stat-top"><span>Historical matches</span><span class="stat-icon violet">⤳</span></div><div class="stat-value">{{ historical_matches }}</div><div class="stat-foot">Shared-identifier match records</div></article>
+  <article class="stat-card"><div class="stat-top"><span>Repeated indicators</span><span class="stat-icon amber">◎</span></div><div class="stat-value">{{ repeated_identifiers }}</div><div class="stat-foot">Identifiers in multiple incidents</div></article>
+  <article class="stat-card"><div class="stat-top"><span>Evidence files</span><span class="stat-icon blue">▤</span></div><div class="stat-value">{{ total_evidence }}</div><div class="stat-foot">Uploaded and indexed evidence</div></article>
+  <article class="stat-card"><div class="stat-top"><span>Elevated risk indicators</span><span class="stat-icon amber">◉</span></div><div class="stat-value">{{ risk_summary['High'] + risk_summary['Very High'] }}</div><div class="stat-foot">High and very high prototype bands</div></article>
+</section>
+<section class="dashboard-grid">
+  <div class="panel module-panel">
+    <div class="panel-heading"><div><div class="eyebrow">CONNECTED WORKFLOW</div><h2>Two sides. One intelligence engine.</h2></div><span class="live-label"><i></i> DATABASE CONNECTED</span></div>
+    <div class="module-cards">
+      <a class="module-card before-card" href="{{ url_for('before.before_fraud') }}"><div class="module-symbol">⌕</div><div class="module-tag">01 · PREVENTIVE INTELLIGENCE</div><h3>Before Fraud</h3><p>Check UPI IDs, scan QR codes, inspect URLs and analyse suspicious messages before taking action.</p><span class="module-link">Open prevention tools <b>↗</b></span><div class="module-watermark">01</div></a>
+      <a class="module-card after-card" href="{{ url_for('after.after_fraud') }}"><div class="module-symbol">▤</div><div class="module-tag">02 · EVIDENCE &amp; ASSISTANCE</div><h3>After Fraud</h3><p>Register an incident, upload digital evidence, extract available details and prepare a review-ready report.</p><span class="module-link">Open incident assistance <b>↗</b></span><div class="module-watermark">02</div></a>
+    </div>
+    <div class="engine-strip"><div class="engine-orbit">✣</div><div><strong>Unified Fraud Intelligence Engine</strong><span>Historical matching · Repeated indicator detection · Relationship graph</span></div><a href="{{ url_for('graph.graph_page') }}">Explore graph ↗</a></div>
+  </div>
+  <div class="panel recent-panel">
+    <div class="panel-heading"><div><div class="eyebrow">DATABASE ACTIVITY</div><h2>Recent incidents</h2></div><a class="text-link" href="{{ url_for('main.history') }}">View all ↗</a></div>
+    {% if recent %}
+    <div class="recent-list">
+      {% for incident in recent %}
+      <a class="recent-row" href="{{ url_for('after.incident_details', incident_id=incident.id) }}"><span class="incident-mini">#{{ incident.id }}</span><span class="recent-info"><strong>{{ incident.title }}</strong><small>{{ incident.category }} · {{ incident.created_at.strftime('%d %b %Y, %H:%M') }}</small></span><span class="mini-status">{{ incident.status }}</span><span class="row-arrow">›</span></a>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">▤</div><strong>No incidents yet</strong><span>Register an incident or load synthetic demo data to explore the workflow.</span><a class="btn btn-secondary btn-small" href="{{ url_for('after.after_fraud') }}">Create first incident</a></div>{% endif %}
+  </div>
+</section>
+<section class="bottom-grid">
+  <div class="panel principle-panel"><div class="eyebrow">RISK ASSESSMENT SUMMARY</div><h2>Risk bands across known identifiers</h2><p>Current prototype rule-based bands, calculated from the identifiers and incident records stored in this database.</p><div class="risk-summary-bars">{% for band, css in [('Low','riskbar-low'),('Moderate','riskbar-moderate'),('High','riskbar-high'),('Very High','riskbar-vhigh')] %}<div class="risk-summary-row"><span>{{ band }}</span><div class="risk-summary-track"><i class="{{ css }}" style="width:{{ (risk_summary[band] / (total_identifiers if total_identifiers else 1) * 100)|round(1) }}%"></i></div><strong>{{ risk_summary[band] }}</strong></div>{% endfor %}</div><div class="principle-points"><span>✓ Heuristic display bands only</span><span>✓ Not a fraud probability or verdict</span></div></div>
+  <div class="panel shortcut-panel"><div class="eyebrow">QUICK ACCESS</div><a href="{{ url_for('before.before_fraud') }}"><span class="shortcut-icon">⌕</span><span><strong>Check a payment identifier</strong><small>UPI ID · Phone · URL · QR</small></span><b>↗</b></a><a href="{{ url_for('graph.graph_page') }}"><span class="shortcut-icon graph-shortcut">⌘</span><span><strong>Explore shared indicators</strong><small>Inspect incident relationships</small></span><b>↗</b></a></div>
+</section>
+{% endblock %}

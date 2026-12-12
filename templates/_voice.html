@@ -1,0 +1,36 @@
+<section class="panel guide" id="guide" data-record="{{ incident.id if incident is defined else '' }}" aria-labelledby="guide-title">
+  <div class="eyebrow">VOICE ASSISTANT · INDIA</div>
+  <h2 id="guide-title">Let’s work through this together</h2>
+  <div class="urgent"><strong>Suspect a fraudulent payment?</strong> Contact your bank immediately using its official app or the number on your card. You can report before filling out this form.
+    <div class="guide-row"><a href="tel:1930">Call 1930</a><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Open cybercrime.gov.in ↗</a></div>
+  </div>
+  {% if demos %}
+  <div class="guide-row">
+    <label for="demo-case">Practice with a fictional case</label>
+    <select id="demo-case">{% for demo in demos %}<option value="{{ demo.id }}">{{ demo.title }}</option>{% endfor %}</select>
+    <a class="btn btn-secondary btn-small" id="open-demo" href="/incidents/{{ demos[0].id }}#guide" target="_blank" rel="noopener">Open demo ↗</a>
+  </div>
+  {% endif %}
+  <div class="guide-row" id="topics">
+    <button type="button" class="btn btn-primary btn-small" data-topic="walk">▶ Play walkthrough</button>
+    <button type="button" class="btn btn-secondary btn-small" data-topic="similar">Similar example</button>
+    {% for key,label in [('case','Explain my case'),('now','What to do now'),('report','Report fraud'),('proof','Save evidence'),('protect','Stay safe'),('recovery','Money recovery')] %}
+    <button type="button" class="btn btn-secondary btn-small" data-topic="{{ key }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <div id="answer" aria-live="polite"><p>{% if incident is defined %}Select “Explain my case” for a summary based on your saved details and attached evidence.{% else %}Choose a topic now, or enter the details below and select “Explain my case” for guidance on your draft.{% endif %} Select Listen to hear the answer.</p></div>
+  <div class="guide-row">
+    <button type="button" class="btn btn-primary btn-small" id="listen">▶ Listen</button>
+    <button type="button" class="btn btn-secondary btn-small" id="silent" disabled>■ Stop</button>
+    <label>Voice speed <select id="speed"><option value="0.78">Slow</option><option value="0.94" selected>Normal</option><option value="1.15">Fast</option></select></label>
+    <label><input type="checkbox" id="auto-read"> Read answers aloud</label>
+    <span id="audio-state" role="status"></span>
+  </div>
+  <form class="guide-row" id="ask-guide">
+    <input type="text" maxlength="300" id="question" autocomplete="off" aria-label="Question for the assistant" placeholder="Ask in English, e.g. What evidence should I keep?" required>
+    <button type="submit" class="btn btn-primary btn-small">Ask</button>
+    <button type="button" class="btn btn-secondary btn-small" id="dictate" hidden>Use mic</button>
+  </form>
+  <small id="mic-info" class="micro-note">Keep questions general. Never enter or say passwords, account numbers, PINs or OTPs. Browser speech services may process audio or spoken text online. Review dictated questions before pressing Ask.</small>
+  <small class="micro-note">Guidance only. This shared demo cannot contact your bank, submit reports or guarantee recovery. Use fictional data. <a href="https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=53185" target="_blank" rel="noopener noreferrer">RBI guidance ↗</a></small>
+</section>

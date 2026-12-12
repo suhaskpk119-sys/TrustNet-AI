@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.py[cod]
+.env
+instance/*.db
+uploads/**
+!uploads/.gitkeep
+reports/**
+!reports/.gitkeep
+
+# PaySim training data and model artifacts (do not commit large/private files)
+data/raw/*.csv
+models/*.joblib
+models/*.json

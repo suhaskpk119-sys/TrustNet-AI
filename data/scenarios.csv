@@ -1,0 +1,25 @@
+category,title,scenario
+UPI / Payment Request,Marketplace buyer,A buyer sent a collect request while claiming to pay for a used laptop.
+UPI / Payment Request,Refund QR code,A refund message asked the recipient to scan a QR code and enter a UPI PIN.
+UPI / Payment Request,Prize collection,A message said the recipient won a prize and must pay a processing fee.
+UPI / Payment Request,Unexpected mandate,A subscription cancellation screen asked for approval of a recurring payment mandate.
+Impersonation,Fake customer care,A caller claiming to be customer care asked to install a remote access app.
+Impersonation,Family emergency,A new number claimed a relative was in hospital and asked to send money urgently.
+Impersonation,Fake police call,A caller threatened arrest and demanded a transfer to a supposed safe account.
+Impersonation,Recruitment deposit,A recruiter demanded an advance deposit before releasing a job offer.
+Suspicious Link,Parcel redelivery,A parcel delivery message linked to a page requesting a redelivery fee.
+Suspicious Link,Electricity bill,A message threatened electricity disconnection and said to pay now through a link.
+Suspicious Link,Reward points,A link promising expiring reward points led to an unfamiliar sign in page.
+Suspicious Link,Tax refund,A tax refund link requested banking details on an unfamiliar website.
+Card / Banking,Card verification,A caller claiming to be a bank officer asked the recipient to share an OTP to verify a card.
+Card / Banking,Unknown card purchase,A card purchase alert showed an unfamiliar merchant and a disputed transaction.
+Card / Banking,Account update,A message said the account will be blocked unless the recipient updates KYC details.
+Card / Banking,Replacement card,A caller requested a card security code to issue a replacement debit card.
+Investment / Trading,Withdrawal charge,A trading platform blocked a withdrawal and demanded an additional tax payment.
+Investment / Trading,Guaranteed profits,A trading group promised guaranteed returns and urged members to act now.
+Investment / Trading,Task commission,A paid task platform asked for a deposit to release commissions.
+Investment / Trading,Trading app,A supposed broker requested a transfer to a personal account to activate a trading app.
+Payment Redirection,Changed invoice,A supplier invoice listed changed bank details for the next payment.
+Payment Redirection,Rent collection,A message claiming to be from the landlord redirected rent to a new account.
+Payment Redirection,School fee,A school fee reminder requested payment to an unfamiliar beneficiary.
+Payment Redirection,Travel booking,A booking confirmation requested a second payment outside the travel platform.
