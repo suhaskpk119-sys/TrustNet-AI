@@ -68,7 +68,7 @@ def create_app(test_config=None):
     def add_security_headers(response):
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
-        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault("Referrer-Policy", "same-origin")
         response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(self), geolocation=()" if request.endpoint in {"after.after_fraud", "after.incident_details"} else "camera=(), microphone=(), geolocation=()")
         if request.path.startswith("/api/incidents/") or request.path.startswith("/incidents/"):
             response.headers["Cache-Control"] = "no-store"
